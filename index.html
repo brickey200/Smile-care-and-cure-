@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smile Care & Cure | Dental Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --mint: #10b981;
+    --mint-light: #34d399;
+    --bg: #ffffff;
+    --bg-soft: #f8fafc;
+    --bg-section: #f0f9ff;
+    --text: #0f172a;
+    --text-soft: #475569;
+    --muted: #94a3b8;
+    --border: #e2e8f0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Poppins', sans-serif; font-weight: 600; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 1.25rem; color: var(--text);
+  }
+  .logo-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.25);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .logo:hover .logo-icon { transform: rotateY(180deg) scale(1.06); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-soft); text-decoration: none;
+    font-weight: 500; font-size: 0.95rem;
+    transition: color 0.4s ease; position: relative;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -6px; left: 50%;
+    width: 0; height: 2px; background: var(--primary);
+    transform: translateX(-50%);
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 2px;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .btn {
+    padding: 0.75rem 1.7rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; border: none; border-radius: 50px;
+    font-weight: 600; cursor: pointer; text-decoration: none;
+    display: inline-block; font-size: 0.95rem;
+    box-shadow: 0 6px 20px rgba(37,99,235,0.25);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.4s ease;
+  }
+  .btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(37,99,235,0.35);
+  }
+  .menu-toggle {
+    display: none; font-size: 1.5rem; cursor: pointer;
+    background: none; border: none; color: var(--text);
+    transition: transform 0.3s ease;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 2rem 80px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ecfdf5 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -150px; right: -150px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.12), transparent 70%);
+    animation: softFloat 10s ease-in-out infinite;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -150px; left: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.12), transparent 70%);
+    animation: softFloat 12s ease-in-out infinite reverse;
+  }
+  @keyframes softFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px,-20px) scale(1.05); }
+  }
+  .hero-container {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1.05fr 1fr;
+    gap: 4rem; align-items: center; position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.5rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 0.85rem; color: var(--primary);
+    font-weight: 500; margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(37,99,235,0.08);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hero-badge:hover { transform: translateY(-2px) scale(1.04); }
+  .hero-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--mint);
+    animation: gentlePulse 2.5s ease-in-out infinite;
+  }
+  @keyframes gentlePulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.25); }
+  }
+  .hero-text h1 {
+    font-size: 3.5rem; line-height: 1.15;
+    margin-bottom: 1.5rem; font-weight: 700;
+    letter-spacing: -1px; color: var(--text);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-text p {
+    font-size: 1.08rem; color: var(--text-soft);
+    margin-bottom: 2rem; max-width: 520px;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-outline {
+    padding: 0.75rem 1.7rem;
+    background: white; color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 50px; font-weight: 600;
+    text-decoration: none; font-size: 0.95rem;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.4s ease, color 0.4s ease;
+  }
+  .btn-outline:hover {
+    background: var(--primary); color: white;
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* ===== DOCTOR 3D STAGE ===== */
+  .hero-3d-scene {
+    position: relative;
+    height: 580px;
+    display: flex; align-items: center; justify-content: center;
+    perspective: 1200px;
+  }
+  .doctor-glow {
+    position: absolute;
+    width: 440px; height: 440px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(37,99,235,0.28) 0%,
+      rgba(16,185,129,0.18) 45%,
+      transparent 72%);
+    filter: blur(10px);
+    animation: glowPulse 5s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes glowPulse {
+    0%,100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+  .ring-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px dashed rgba(37,99,235,0.25);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .ring-deco.r1 { width: 500px; height: 500px; animation: spinSlow 30s linear infinite; }
+  .ring-deco.r2 { width: 580px; height: 580px; border-color: rgba(16,185,129,0.22); border-style: dotted; animation: spinSlow 45s linear infinite reverse; }
+  .ring-deco.r3 { width: 420px; height: 420px; border-color: rgba(37,99,235,0.12); animation: spinSlow 20s linear infinite; }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .float-icon {
+    position: absolute;
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.2);
+    z-index: 4;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .float-icon:hover { transform: scale(1.15) rotate(8deg); }
+  .float-icon.i1 { top: 6%;  left: 4%;  animation: gentleFloat 5s ease-in-out infinite; }
+  .float-icon.i2 { top: 16%; right: 2%; animation: gentleFloat 6s ease-in-out infinite 0.8s; }
+  .float-icon.i3 { bottom: 20%; left: 0%; animation: gentleFloat 5.5s ease-in-out infinite 1.4s; }
+  .float-icon.i4 { bottom: 6%; right: 6%; animation: gentleFloat 6.5s ease-in-out infinite 0.4s; }
+  @keyframes gentleFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .doctor-3d-card {
+    position: relative;
+    z-index: 3;
+    width: 380px; height: 540px;
+    border-radius: 30px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform;
+    animation: doctorFloat 6s ease-in-out infinite;
+  }
+  @keyframes doctorFloat {
+    0%,100% { transform: translateY(0) rotateY(-5deg) rotateX(2deg); }
+    50%     { transform: translateY(-14px) rotateY(-5deg) rotateX(2deg); }
+  }
+  .doctor-3d-card:hover { animation-play-state: paused; }
+
+  .doctor-platform {
+    position: absolute;
+    bottom: -34px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 44px;
+    background: radial-gradient(ellipse at center,
+      rgba(37,99,235,0.5) 0%,
+      rgba(37,99,235,0.18) 45%,
+      transparent 75%);
+    border-radius: 50%;
+    filter: blur(6px);
+    z-index: -1;
+    animation: platformPulse 6s ease-in-out infinite;
+  }
+  @keyframes platformPulse {
+    0%,100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    50%     { transform: translateX(-50%) scale(1.08); opacity: 0.6; }
+  }
+
+  .doctor-img-wrap {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #ffffff 0%, #e0f2fe 45%, #ecfdf5 100%);
+    box-shadow:
+      0 30px 60px rgba(37,99,235,0.28),
+      0 10px 25px rgba(0,0,0,0.10),
+      inset 0 0 0 1px rgba(255,255,255,0.7);
+    transform-style: preserve-3d;
+  }
+  .doctor-img-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg,
+      rgba(255,255,255,0.22) 0%,
+      transparent 32%,
+      transparent 68%,
+      rgba(37,99,235,0.14) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .doctor-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 28%;
+    background: linear-gradient(to top,
+      rgba(15,23,42,0.18), transparent);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .doctor-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.06) saturate(1.05) brightness(0.99);
+    transform: translateZ(0);
+    transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    z-index: 1;
+  }
+  .doctor-3d-card:hover .doctor-img { transform: scale(1.05); }
+
+  .doctor-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: radial-gradient(circle at var(--dx,30%) var(--dy,20%),
+      rgba(255,255,255,0.45) 0%,
+      transparent 42%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: soft-light;
+  }
+  .doctor-3d-card:hover .doctor-sheen { opacity: 1; }
+
+  .doctor-plate {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(40px);
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    padding: 0.85rem 1.4rem;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+    display: flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+    z-index: 5;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .doctor-3d-card:hover .doctor-plate {
+    transform: translateX(-50%) translateZ(75px) translateY(-6px);
+  }
+  .plate-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 10px var(--mint);
+    animation: gentlePulse 2s ease-in-out infinite;
+  }
+  .plate-name { font-weight: 700; color: var(--text); font-size: 0.92rem; }
+  .plate-role { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+  .floating-card {
+    position: absolute;
+    background: white;
+    padding: 1rem 1.3rem;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 12px;
+    z-index: 6;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .floating-card:hover {
+    transform: translateY(-6px) scale(1.06) rotateY(8deg);
+  }
+  .floating-card.card1 { top: 10px; left: -10px; animation: gentleFloat 5s ease-in-out infinite; }
+  .floating-card.card2 { bottom: 110px; right: -10px; animation: gentleFloat 5s ease-in-out infinite 1.5s; }
+  .floating-card .icon { font-size: 1.6rem; }
+  .floating-card .card-title { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+  .floating-card .card-val { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+
+  /* SECTIONS */
+  section { padding: 100px 2rem; position: relative; }
+  .section-container { max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 3.5rem; }
+  .section-title .label {
+    color: var(--primary); font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 0.8rem; display: inline-block;
+  }
+  .section-title h2 { font-size: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.5px; }
+  .section-title p { color: var(--text-soft); max-width: 600px; margin: 0 auto; }
+
+  /* SERVICES */
+  .services { background: var(--bg-soft); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; perspective: 1400px;
+  }
+  .service-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.5s ease, border-color 0.5s ease;
+    position: relative; transform-style: preserve-3d;
+    will-change: transform; box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  }
+  .service-card:hover { box-shadow: 0 30px 60px rgba(37,99,235,0.25); border-color: var(--primary-light); }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx,50%) var(--my,50%),
+                rgba(37,99,235,0.12), transparent 45%);
+    opacity: 0; transition: opacity 0.4s ease;
+    pointer-events: none; z-index: 3; border-radius: 20px;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-img { height: 180px; overflow: hidden; position: relative; transform: translateZ(20px); }
+  .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.4,0,0.2,1); }
+  .service-card:hover .service-img img { transform: scale(1.1); }
+  .service-body { padding: 1.6rem; transform: translateZ(30px); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1rem; margin-top: -45px;
+    position: relative; z-index: 2;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .service-card:hover .service-icon { transform: rotate(-8deg) scale(1.1) translateZ(40px); }
+  .service-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--text); font-weight: 600; }
+  .service-card p { color: var(--text-soft); font-size: 0.93rem; }
+
+  /* ABOUT */
+  .about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual {
+    position: relative; height: 480px;
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 25px 60px rgba(37,99,235,0.18);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+  }
+  .about-visual:hover { transform: scale(1.02) rotateY(-4deg); }
+  .about-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: white; padding: 1rem 1.5rem; border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    display: flex; align-items: center; gap: 14px; z-index: 2;
+    transform: translateZ(40px);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .about-visual:hover .about-badge { transform: translateZ(60px) translateY(-4px); }
+  .about-badge .big-num {
+    font-size: 1.8rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .about-badge .small-txt { font-size: 0.82rem; color: var(--text-soft); font-weight: 500; }
+  .about-text h2 { font-size: 2.3rem; margin-bottom: 1.5rem; line-height: 1.25; }
+  .about-text > p { color: var(--text-soft); margin-bottom: 2rem; }
+  .about-features { list-style: none; margin-bottom: 2rem; }
+  .about-features li {
+    padding: 0.75rem 0; display: flex; gap: 14px; align-items: flex-start;
+    border-bottom: 1px solid var(--border); transition: transform 0.4s ease;
+  }
+  .about-features li:hover { transform: translateX(6px); }
+  .about-features li:last-child { border-bottom: none; }
+  .feature-check {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0; margin-top: 3px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .about-features li:hover .feature-check { transform: scale(1.15) rotate(8deg); }
+  .about-features li strong { color: var(--text); display: block; font-weight: 600; font-size: 0.97rem; }
+  .about-features li span { color: var(--text-soft); font-size: 0.88rem; }
+
+  /* STATS */
+  .data { background: var(--bg-section); }
+  .data-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; perspective: 1000px;
+  }
+  .data-card {
+    padding: 2.2rem 1.5rem; text-align: center;
+    background: white; border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+  }
+  .data-card:hover { transform: translateY(-8px) rotateX(6deg) scale(1.03); box-shadow: 0 25px 50px rgba(37,99,235,0.2); }
+  .data-card .num {
+    font-size: 2.8rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3rem; line-height: 1.1; transform: translateZ(30px);
+  }
+  .data-card .label { color: var(--text-soft); font-size: 0.92rem; font-weight: 500; transform: translateZ(20px); }
+
+  /* FLIP GALLERY */
+  .gallery { background: white; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px; gap: 1rem; perspective: 1400px;
+  }
+  .gallery-item {
+    position: relative; border-radius: 16px; cursor: pointer;
+    transform-style: preserve-3d; box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+  .gallery-item.big { grid-column: span 2; grid-row: span 2; }
+  .gallery-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 16px;
+  }
+  .gallery-item:hover .gallery-inner { transform: rotateY(180deg); }
+  .gallery-front, .gallery-back {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 16px; overflow: hidden;
+  }
+  .gallery-front img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery-back {
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    transform: rotateY(180deg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 1.2rem; text-align: center; color: white;
+  }
+  .gallery-back h4 { font-size: 1rem; margin-bottom: 0.3rem; color: white; }
+  .gallery-back p { font-size: 0.82rem; color: rgba(255,255,255,0.9); }
+  .gallery-back .back-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--bg-soft); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; perspective: 1200px;
+  }
+  .testimonial {
+    background: white; border: 1px solid var(--border);
+    padding: 2rem; border-radius: 20px;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+  }
+  .testimonial:hover { transform: translateY(-6px) rotateY(4deg); box-shadow: 0 25px 50px rgba(37,99,235,0.15); }
+  .testimonial .stars { color: #f59e0b; margin-bottom: 1rem; font-size: 1.05rem; letter-spacing: 2px; transform: translateZ(20px); }
+  .testimonial p { color: var(--text-soft); margin-bottom: 1.5rem; font-style: italic; font-size: 0.95rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 600; font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .testimonial:hover .avatar { transform: scale(1.1) rotateY(180deg); }
+  .author-info h4 { font-size: 0.95rem; color: var(--text); }
+  .author-info span { color: var(--muted); font-size: 0.82rem; }
+
+  /* CONTACT */
+  .contact { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .contact-info h3 { font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--text); font-weight: 600; }
+  .contact-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; transition: transform 0.4s ease; }
+  .contact-item:hover { transform: translateX(5px); }
+  .contact-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--mint));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+    box-shadow: 0 6px 15px rgba(37,99,235,0.2);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .contact-item:hover .contact-icon { transform: scale(1.1) rotateY(180deg); }
+  .contact-item h4 { margin-bottom: 0.15rem; color: var(--text); font-size: 0.95rem; font-weight: 600; }
+  .contact-item p { color: var(--text-soft); font-size: 0.92rem; }
+  .contact-form {
+    background: var(--bg-soft); padding: 2.5rem; border-radius: 24px;
+    border: 1px solid var(--border); box-shadow: 0 12px 40px rgba(0,0,0,0.05);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.5s ease;
+  }
+  .contact-form:hover { transform: translateY(-4px); box-shadow: 0 25px 50px rgba(37,99,235,0.12); }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text); font-size: 0.9rem; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    font-family: inherit; font-size: 0.93rem;
+    background: white; color: var(--text);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+  .form-btn { width: 100%; padding: 1rem; font-size: 1rem; }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light) 50%, var(--mint));
+    text-align: center; padding: 100px 2rem; position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 350px; height: 350px; background: rgba(255,255,255,0.08);
+    border-radius: 50%; animation: softFloat 10s ease-in-out infinite;
+  }
+  .cta::after {
+    content: ''; position: absolute; bottom: -120px; left: -80px;
+    width: 300px; height: 300px; background: rgba(255,255,255,0.06);
+    border-radius: 50%; animation: softFloat 12s ease-in-out infinite reverse;
+  }
+  .cta .section-container { position: relative; z-index: 1; }
+  .cta h2 { font-size: 2.5rem; margin-bottom: 1rem; color: white; }
+  .cta p { color: rgba(255,255,255,0.9); margin-bottom: 2rem; max-width: 550px; margin-inline: auto; font-size: 1.05rem; }
+  .cta .btn { background: white; color: var(--primary); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+  .cta .btn:hover { background: #f8fafc; box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+
+  /* FOOTER */
+  footer { background: #0f172a; color: white; padding: 60px 2rem 30px; }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-col h4 { font-size: 1rem; margin-bottom: 1.5rem; color: white; }
+  .footer-col p, .footer-col a {
+    color: #94a3b8; text-decoration: none; display: block;
+    margin-bottom: 0.65rem; font-size: 0.9rem;
+    transition: color 0.4s ease, transform 0.4s ease;
+  }
+  .footer-col a:hover { color: var(--mint-light); transform: translateX(4px); }
+  .footer-logo .logo { color: white; }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto; padding-top: 2rem;
+    border-top: 1px solid #1e293b; text-align: center;
+    color: #64748b; font-size: 0.88rem;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1),
+                transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 968px) {
+    .hero-container, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-text h1 { font-size: 2.6rem; }
+    .hero-3d-scene { height: 540px; }
+    .doctor-3d-card { width: 330px; height: 470px; }
+    .ring-deco.r1 { width: 440px; height: 440px; }
+    .ring-deco.r2 { width: 500px; height: 500px; }
+    .ring-deco.r3 { width: 380px; height: 380px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.big { grid-column: span 2; grid-row: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed; top: 72px; left: -100%;
+      width: 100%; height: calc(100vh - 72px); background: white;
+      flex-direction: column; padding: 2rem; gap: 1.2rem;
+      transition: left 0.45s cubic-bezier(0.4,0,0.2,1);
+      border-top: 1px solid var(--border);
+    }
+    .nav-links.active { left: 0; }
+    .menu-toggle { display: block; }
+    .hero-text h1 { font-size: 2rem; }
+    .section-title h2 { font-size: 1.9rem; }
+    .about-text h2 { font-size: 1.9rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.big { grid-column: span 1; grid-row: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-visual { height: 320px; }
+    .cta h2 { font-size: 1.9rem; }
+    .hero-3d-scene { height: 480px; }
+    .doctor-3d-card { width: 280px; height: 410px; }
+    .doctor-plate { padding: 0.6rem 1rem; bottom: 12px; }
+    .plate-name { font-size: 0.85rem; }
+    .floating-card { padding: 0.7rem 0.9rem; }
+    .floating-card .icon { font-size: 1.2rem; }
+    .floating-card.card1 { left: -10px; top: 0; }
+    .floating-card.card2 { right: -10px; bottom: 90px; }
+    .float-icon { width: 44px; height: 44px; font-size: 1.1rem; }
+    .ring-deco.r2 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-container">
+    <div class="logo">
+      <div class="logo-icon">🦷</div>
+      <span>Smile Care & Cure</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+</nav>
+
+<!-- Hero with 3D Doctor -->
+<section class="hero" id="home">
+  <div class="hero-container">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span> Trusted Dental Care
+      </div>
+      <h1>Your Perfect <span class="gradient-text">Smile</span> Starts Here</h1>
+      <p>At Smile Care & Cure, we combine gentle care with modern dental technology to give you a healthy, confident smile you'll love.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn">Book Appointment</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+
+    <!-- ===== DOCTOR 3D STAGE ===== -->
+    <div class="hero-3d-scene" id="doctorStage">
+      <div class="doctor-glow"></div>
+      <div class="ring-deco r1"></div>
+      <div class="ring-deco r2"></div>
+      <div class="ring-deco r3"></div>
+
+      <div class="float-icon i1">🦷</div>
+      <div class="float-icon i2">✨</div>
+      <div class="float-icon i3">💎</div>
+      <div class="float-icon i4">❤️</div>
+
+      <div class="floating-card card1">
+        <span class="icon">⭐</span>
+        <div>
+          <div class="card-title">Rated 4.9/5</div>
+          <div class="card-val">By 5000+ Patients</div>
+        </div>
+      </div>
+      <div class="floating-card card2">
+        <span class="icon">😊</span>
+        <div>
+          <div class="card-title">Painless Care</div>
+          <div class="card-val">Gentle Treatment</div>
+        </div>
+      </div>
+
+      <!-- 3D Doctor Card -->
+      <div class="doctor-3d-card" id="doctorCard">
+        <div class="doctor-platform"></div>
+        <div class="doctor-img-wrap">
+          <!-- ====== PHOTO SLOT (EXACT NAME FROM YOUR GITHUB) ====== -->
+          <img
+            class="doctor-img"
+            id="doctorImg"
+            src="file_00000000250c9211b9c2751a810206fb.png"
+            alt="Dr. Specialist"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22540%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%23e0f2fe%22/><stop offset=%221%22 stop-color=%22%23ecfdf5%22/></linearGradient></defs><rect width=%22400%22 height=%22540%22 fill=%22url(%23g)%22/><text x=%2250%25%22 y=%2248%25%22 font-family=%22Poppins,sans-serif%22 font-size=%2224%22 font-weight=%22600%22 fill=%22%232563eb%22 text-anchor=%22middle%22>Doctor Photo</text><text x=%2250%25%22 y=%2257%25%22 font-family=%22Poppins,sans-serif%22 font-size=%2214%22 fill=%22%2394a3b8%22 text-anchor=%22middle%22>Photo loading...</text></svg>';"
+          />
+          <div class="doctor-sheen"></div>
+          <div class="doctor-plate">
+            <span class="plate-dot"></span>
+            <div>
+              <div class="plate-name">Dr. Specialist</div>
+              <div class="plate-role">BDS, RDS — Chief Dentist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="section-container">
+    <div class="section-title reveal">
+      <span class="label">Our Services</span>
+      <h2>Complete <span class="gradient-text">Dental Care</span></h2>
+      <p>Comprehensive dental treatments for the whole family — delivered with care and precision</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal tilt-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Teeth cleaning">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">🦷</div>
+          <h3>Teeth Cleaning</h3>
+          <p>Professional cleaning to remove plaque and tartar, keeping your teeth healthy and bright.</p>
+        </div>
+      </div>
+      <div class="service-card reveal tilt-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Teeth whitening">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">✨</div>
+          <h3>Teeth Whitening</h3>
+          <p>Advanced whitening to brighten your smile by several shades in just one visit.</p>
+        </div>
+      </div>
+      <div class="service-card reveal tilt-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Dental implants">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">🔧</div>
+          <h3>Dental Implants</h3>
+          <p>Permanent tooth replacement that looks, feels, and functions like natural teeth.</p>
+        </div>
+      </div>
+      <div class="service-card reveal tilt-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Braces">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">😁</div>
+          <h3>Braces & Aligners</h3>
+          <p>Straighten your teeth with traditional braces or modern invisible aligners.</p>
+        </div>
+      </div>
+      <div class="service-card reveal tilt-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa7d4?w=600&q=80" alt="Root canal">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">🩺</div>
+          <h3>Root Canal</h3>
+          <p>Painless root canal treatment to save damaged teeth and relieve pain effectively.</p>
+        </div>
+      </div>
+      <div class="service-card reveal tilt-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600&q=80" alt="Kids dentistry">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">👶</div>
+          <h3>Kids Dentistry</h3>
+          <p>Gentle, friendly dental care specially designed for children in a comfortable setting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="section-container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=80" alt="Dentist at work">
+        <div class="about-badge">
+          <div class="big-num">15+</div>
+          <div class="small-txt">Years of<br>Experience</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="label" style="color:var(--primary);font-size:0.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem;display:inline-block;">Why Choose Us</span>
+        <h2>A Dental Clinic You Can <span class="gradient-text">Trust</span></h2>
+        <p>We are committed to providing exceptional dental care in a warm, welcoming environment. Our experienced team uses modern techniques to ensure the best results for every patient.</p>
+        <ul class="about-features">
+          <li>
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Experienced & Certified Dentists</strong>
+              <span>Skilled professionals with years of expertise</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Modern Equipment</strong>
+              <span>Latest dental technology for accurate diagnosis</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Painless Treatments</strong>
+              <span>Gentle techniques for maximum comfort</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-check">✓</div>
+            <div>
+              <strong>Affordable Pricing</strong>
+              <span>Transparent costs with no hidden charges</span>
+            </div>
+          </li>
+        </ul>
+        <a href="#contact" class="btn">Book a Visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="data">
+  <div class="section-container">
+    <div class="section-title reveal">
+      <span class="label">By The Numbers</span>
+      <h2>Trusted by <span class="gradient-text">Thousands</span></h2>
+    </div>
+    <div class="data-grid">
+      <div class="data-card reveal">
+        <div class="num">15+</div>
+        <div class="label">Years Experience</div>
+      </div>
+      <div class="data-card reveal">
+        <div class="num">5000+</div>
+        <div class="label">Happy Patients</div>
+      </div>
+      <div class="data-card reveal">
+        <div class="num">98%</div>
+        <div class="label">Success Rate</div>
+      </div>
+      <div class="data-card reveal">
+        <div class="num">4.9★</div>
+        <div class="label">Patient Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D Flip Gallery -->
+<section class="gallery" id="gallery">
+  <div class="section-container">
+    <div class="section-title reveal">
+      <span class="label">Our Clinic</span>
+      <h2>Modern <span class="gradient-text">Dental Facility</span></h2>
+      <p>Hover or tap on any card to flip it and see more details</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item big reveal">
+        <div class="gallery-inner">
+          <div class="gallery-front">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Dental chair">
+          </div>
+          <div class="gallery-back">
+            <div class="back-icon">🏥</div>
+            <h4>Advanced Treatment Room</h4>
+            <p>Latest dental technology & comfortable chairs</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-inner">
+          <div class="gallery-front">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=500&q=80" alt="Dentist working">
+          </div>
+          <div class="gallery-back">
+            <div class="back-icon">👨‍⚕️</div>
+            <h4>Expert Care</h4>
+            <p>Experienced dentists</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-inner">
+          <div class="gallery-front">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&q=80" alt="Dental tools">
+          </div>
+          <div class="gallery-back">
+            <div class="back-icon">🔬</div>
+            <h4>Precision Tools</h4>
+            <p>Sterilized equipment</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-inner">
+          <div class="gallery-front">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&q=80" alt="Smiling patient">
+          </div>
+          <div class="gallery-back">
+            <div class="back-icon">😁</div>
+            <h4>Happy Patients</h4>
+            <p>Beautiful smiles</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-inner">
+          <div class="gallery-front">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=500&q=80" alt="Dental checkup">
+          </div>
+          <div class="gallery-back">
+            <div class="back-icon">💙</div>
+            <h4>Comfortable Care</h4>
+            <p>Patient-first approach</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-container">
+    <div class="section-title reveal">
+      <span class="label">Patient Reviews</span>
+      <h2>What Our <span class="gradient-text">Patients Say</span></h2>
+      <p>Real stories from real smiles</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I was terrified of dentists my whole life. The team at Smile Care & Cure made me feel so comfortable. The root canal was completely painless!"</p>
+        <div class="testimonial-author">
+          <div class="avatar">SA</div>
+          <div class="author-info">
+            <h4>Sara Ali</h4>
+            <span>Root Canal Patient</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Got my teeth whitened here and the results are amazing! The staff is friendly and the clinic is very clean and modern. Best dental clinic in town."</p>
+        <div class="testimonial-author">
+          <div class="avatar">MK</div>
+          <div class="author-info">
+            <h4>Muhammad Khan</h4>
+            <span>Teeth Whitening Patient</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <p>"My kids love coming here! The pediatric dentist is wonderful with children. They actually look forward to their dental checkups now."</p>
+        <div class="testimonial-author">
+          <div class="avatar">FN</div>
+          <div class="author-info">
+            <h4>Fatima Noor</h4>
+            <span>Kids Dentistry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="section-container">
+    <div class="section-title reveal">
+      <span class="label">Get In Touch</span>
+      <h2>Book Your <span class="gradient-text">Appointment</span></h2>
+      <p>Schedule your visit today — we're here to help</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Our Location</h4>
+            <p>123 Dental Street, Medical Plaza,<br>Lahore, Pakistan</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone Number</h4>
+            <p>+92 300 1234567</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email Address</h4>
+            <p>info@smilecarecure.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon - Sat: 9:00 AM - 8:00 PM<br>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <form id="appointmentForm">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter your phone number" required>
+          </div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <select required>
+              <option value="">Select a service</option>
+              <option>Teeth Cleaning</option>
+              <option>Teeth Whitening</option>
+              <option>Dental Implants</option>
+              <option>Braces & Aligners</option>
+              <option>Root Canal</option>
+              <option>Kids Dentistry</option>
+              <option>General Checkup</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your concern..." required></textarea>
+          </div>
+          <button type="submit" class="btn form-btn">Book Appointment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="section-container reveal">
+    <h2>Ready for Your Perfect Smile?</h2>
+    <p>Experience the future of dentistry — where care meets comfort and precision meets compassion.</p>
+    <a href="#contact" class="btn">Book Your Visit</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col footer-logo">
+      <div class="logo" style="margin-bottom:1rem;color:white;">
+        <div class="logo-icon">🦷</div>
+        <span>Smile Care & Cure</span>
+      </div>
+      <p>Your trusted dental partner for a healthy, beautiful smile. Providing quality dental care since 2010.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Teeth Cleaning</a>
+      <a href="#services">Teeth Whitening</a>
+      <a href="#services">Dental Implants</a>
+      <a href="#services">Root Canal</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">📘 Facebook</a>
+      <a href="#">📷 Instagram</a>
+      <a href="#">🐦 Twitter</a>
+      <a href="#">💼 LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Smile Care & Cure. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    menuToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  document.getElementById('appointmentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('✅ Thank you! Your appointment request has been sent. We will contact you shortly to confirm.');
+    e.target.reset();
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rotY = ((x - cx) / cx) * 12;
+      const rotX = ((cy - y) / cy) * 12;
+      card.style.transform = `perspective(1000px) rotateY(${rotY}deg) rotateX(${rotX}deg) translateY(-8px) scale(1.02)`;
+      card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+      card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.setProperty('--mx', '50%');
+      card.style.setProperty('--my', '50%');
+    });
+  });
+
+  (function doctorTilt() {
+    const card = document.getElementById('doctorCard');
+    const stage = document.getElementById('doctorStage');
+    if (!card || !stage) return;
+    let isHovering = false;
+
+    stage.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      let rotY = ((x - cx) / cx) * 14;
+      let rotX = ((cy - y) / cy) * 10;
+      rotY = Math.max(-16, Math.min(16, rotY));
+      rotX = Math.max(-12, Math.min(12, rotX));
+      isHovering = true;
+      card.style.animation = 'none';
+      card.style.transform = `translateY(-6px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(1.02)`;
+      card.style.setProperty('--dx', `${(x / rect.width) * 100}%`);
+      card.style.setProperty('--dy', `${(y / rect.height) * 100}%`);
+      const sheen = card.querySelector('.doctor-sheen');
+      if (sheen) {
+        sheen.style.setProperty('--dx', `${(x / rect.width) * 100}%`);
+        sheen.style.setProperty('--dy', `${(y / rect.height) * 100}%`);
+      }
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      if (!isHovering) return;
+      isHovering = false;
+      card.style.transform = '';
+      card.style.animation = '';
+    });
+  })();
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 30
+      ? '0 4px 25px rgba(0,0,0,0.06)'
+      : 'none';
+  });
+</script>
+
+</body>
+</html>
